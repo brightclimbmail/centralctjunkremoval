@@ -441,6 +441,12 @@ def quote_page():
   </div></section>''' + reviews_band()
     return head('Request a Free Junk Removal Quote | Central CT Junk Removal', 'Get a free junk removal quote in about a minute. Tell us what\'s going, add photos, and we\'ll text or call back with your price. ' + PHONE + '.', slug, [crumbs_ld([('Home', ''), ('Request a quote', slug)])]) + header() + '<main>' + body + '</main>' + footer()
 
+REELS = ['DgVjM6zuxOY', 'Ddjf2sLuVJN']
+def reels_html():
+    if PREVIEW:  # the preview viewer blocks Instagram frames, so show link cards there
+        return ''.join(f'<a class="reelcard" href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener"><img src="assets/jobs/{img}.webp" alt="" loading="lazy"><span>Watch on Instagram</span></a>' for r, img in zip(REELS, ['yard-before', 'crew-loading']))
+    return ''.join(f'<iframe src="https://www.instagram.com/reel/{r}/embed/" title="Central CT Junk Removal job video on Instagram" loading="lazy" allowtransparency="true" scrolling="no"></iframe>' for r in REELS)
+
 def home():
     gallery = [('crew-loading','Our crew loading a trailer at a Middlefield clean-out'),('furniture-load','Furniture and appliances loaded up in Middletown'),('estate-dumpster','An estate clean-out, dumpster filled and hauled'),('trailer-loaded','A full trailer of furniture from a Marlborough clean-out'),('bristol-load','Trailer loaded and strapped on a Bristol job'),('basement-before','A basement full of junk before we cleared it')]
     gal = ''.join(f'<figure><img src="assets/jobs/{f}.webp" alt="{e(a)}" loading="lazy"><figcaption>{e(a)}</figcaption></figure>' for f, a in gallery)
@@ -496,9 +502,7 @@ def home():
 <section class="reels" id="videos">
   <div class="wrap">
     <div class="head"><h2>Watch us work</h2><p>Real jobs from our Instagram. <a href="https://www.instagram.com/centralctjunkremoval/" target="_blank" rel="noopener">Follow @centralctjunkremoval</a></p></div>
-    <div class="rgrid2">
-      <iframe src="https://www.instagram.com/reel/DgVjM6zuxOY/embed/" title="Central CT Junk Removal job video on Instagram" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
-      <iframe src="https://www.instagram.com/reel/Ddjf2sLuVJN/embed/" title="Central CT Junk Removal job video on Instagram" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+    <div class="rgrid2">{reels_html()}
     </div>
   </div>
 </section>

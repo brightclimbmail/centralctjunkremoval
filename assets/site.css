@@ -302,3 +302,6 @@ form.q.mini textarea{min-height:92px}
 .rgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:22px;justify-content:center}
 .rgrid2 iframe{width:100%;height:740px;border:0;border-radius:6px;background:#fff;box-shadow:0 20px 50px -30px rgba(10,20,60,.35)}
 @media(max-width:760px){.rgrid2{grid-template-columns:minmax(0,1fr)}.rgrid2 iframe{height:640px}}
+.reelcard{position:relative;display:block;aspect-ratio:9/16;max-height:740px;border-radius:6px;overflow:hidden;text-decoration:none}
+.reelcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reelcard span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:4px;font:800 22px/1 var(--d);text-transform:uppercase;white-space:nowrap}
