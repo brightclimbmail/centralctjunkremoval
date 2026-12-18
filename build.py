@@ -470,7 +470,6 @@ def home():
     <p class="tagline"><b>The people who quote your job are the people who show up.</b>Locally owned, not a franchise call center.</p>
   </div>
 </section>
-{reviews_band()}
 <section class="qsec" id="quote">
   <div class="wrap">
     <div>
@@ -499,6 +498,7 @@ def home():
     <div class="gallery">{gal}</div>
   </div>
 </section>
+{reviews_band()}
 <section class="reels" id="videos">
   <div class="wrap">
     <div class="head"><h2>Watch us work</h2><p>Real jobs from our Instagram. <a href="https://www.instagram.com/centralctjunkremoval/" target="_blank" rel="noopener">Follow @centralctjunkremoval</a></p></div>
