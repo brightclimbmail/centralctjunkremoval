@@ -164,7 +164,7 @@ def header():
 <header>
   <div class="wrap hd">
     <a class="brand" href="{link('')}" aria-label="Central CT Junk Removal home"><img src="assets/logo.webp" alt="Central CT Junk Removal logo" width="56" height="56"><span><b>Central CT</b><small>Junk Removal</small></span></a>
-    <nav aria-label="Main"><a href="{link('')}#jobs">Before &amp; after</a><a href="{link('services-junk-removal-ct')}">Services</a><a href="{link('junk-removal-service-locations-ct')}">Service area</a><a href="{link('')}#reviews">Reviews</a><a href="{link('')}#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="{link('')}#jobs">Before &amp; after</a><a href="{link('')}#videos">Videos</a><a href="{link('services-junk-removal-ct')}">Services</a><a href="{link('junk-removal-service-locations-ct')}">Service area</a><a href="{link('')}#reviews">Reviews</a><a href="{link('')}#faq">FAQ</a></nav>
     <a class="call" href="tel:{TEL}"><span>Call or text</span><b>{PHONE}</b></a>
     <a class="btn" href="{link('request-quote')}">Free quote</a>
   </div>
@@ -491,6 +491,15 @@ def home():
       </div>
     </div>
     <div class="gallery">{gal}</div>
+  </div>
+</section>
+<section class="reels" id="videos">
+  <div class="wrap">
+    <div class="head"><h2>Watch us work</h2><p>Real jobs from our Instagram. <a href="https://www.instagram.com/centralctjunkremoval/" target="_blank" rel="noopener">Follow @centralctjunkremoval</a></p></div>
+    <div class="rgrid2">
+      <iframe src="https://www.instagram.com/reel/DgVjM6zuxOY/embed/" title="Central CT Junk Removal job video on Instagram" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+      <iframe src="https://www.instagram.com/reel/Ddjf2sLuVJN/embed/" title="Central CT Junk Removal job video on Instagram" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+    </div>
   </div>
 </section>
 <section class="why">

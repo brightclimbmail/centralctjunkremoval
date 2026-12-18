@@ -293,3 +293,12 @@ form.q.mini textarea{min-height:92px}
 
 .why .wlist{align-content:start}
 @media(max-width:600px){.gallery figcaption{font-size:12px;padding:24px 10px 8px}}
+
+/* instagram reels */
+.reels{background:var(--fog);padding:88px 0}
+.reels .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.reels .head p{color:var(--mute);margin:0;font-size:18px}
+.reels .head a{color:var(--navy);font-weight:700}
+.rgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:22px;justify-content:center}
+.rgrid2 iframe{width:100%;height:740px;border:0;border-radius:6px;background:#fff;box-shadow:0 20px 50px -30px rgba(10,20,60,.35)}
+@media(max-width:760px){.rgrid2{grid-template-columns:minmax(0,1fr)}.rgrid2 iframe{height:640px}}
