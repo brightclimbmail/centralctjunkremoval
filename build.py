@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build centralctjunkremoval.com: homepage, service pages, town pages, hubs, sitemap.
 
-Usage: python3 build.py OUT_DIR [--preview]
+Usage: python3 build.py OUT_DIR [--preview] [--staging HOST]
 --preview writes links as page.html so the pages work as plain files.
+--staging HOST builds the client preview served at HOST (e.g. ccjr.brightclimb.com):
+  every page gets noindex and CNAME is HOST. Go-live: rebuild WITHOUT --staging.
 Every slug matches the old Hostinger site so existing Google rankings carry over.
 """
 import json, os, sys, html, datetime
 
 OUT = sys.argv[1]
 PREVIEW = '--preview' in sys.argv
+STAGING = sys.argv[sys.argv.index('--staging') + 1] if '--staging' in sys.argv else None
 SITE = 'https://centralctjunkremoval.com'
 PHONE, TEL, EMAIL = '(860) 775-6314', '+18607756314', 'info@centralctjunkremoval.com'
 GMAPS = 'https://www.google.com/maps?cid=27008466599920550'
@@ -137,7 +140,7 @@ def head(title, desc, slug, extra_ld=(), img='assets/jobs/crew-team.webp', searc
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-{s}<meta name="description" content="{e(desc)}">
+{'<meta name="robots" content="noindex">' + chr(10) if STAGING else ''}{s}<meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Central CT Junk Removal">
@@ -542,7 +545,7 @@ def home():
                 search='Homepage for a locally owned junk removal crew in Middletown, Connecticut. Visitors see the crew beside a loaded trailer, read real five-star reviews, drag a before and after slider, request a free quote with photos and find their town. Navy, black and white with tall condensed signage lettering.') + header() + '<main id="top">' + body + '</main>' + footer()
 
 def simple_page(slug, title, h1, text, noindex=True):
-    return head(title, text, slug).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"' if noindex else '<link rel="canonical"') + header() + f'''<main><section class="phero solo"><div class="wrap"><div class="pl"><h1>{h1}</h1><p class="sub">{text}</p><div class="acts"><a class="btn" href="{link('')}">Back to the homepage</a><a class="btn o" href="tel:{TEL}">{PHONE}</a></div></div></div></section></main>''' + footer()
+    return head(title, text, slug).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"' if noindex and not STAGING else '<link rel="canonical"') + header() + f'''<main><section class="phero solo"><div class="wrap"><div class="pl"><h1>{h1}</h1><p class="sub">{text}</p><div class="acts"><a class="btn" href="{link('')}">Back to the homepage</a><a class="btn o" href="tel:{TEL}">{PHONE}</a></div></div></div></section></main>''' + footer()
 
 # ---------- write ----------
 os.makedirs(OUT, exist_ok=True)
@@ -564,5 +567,5 @@ with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\nDisallow: /thank-you\n\nSitemap: {SITE}/sitemap.xml\n')
 if not PREVIEW:
     with open(os.path.join(OUT, 'CNAME'), 'w') as f:
-        f.write('centralctjunkremoval.com\n')
+        f.write((STAGING or 'centralctjunkremoval.com') + '\n')
 print(len(urls), 'indexable pages')

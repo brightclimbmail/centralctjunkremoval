@@ -6,4 +6,8 @@ Static site for Central CT Junk Removal (Middletown, CT). Built by Bright Climb.
 - `thank-you.html`: where the form lands after sending.
 - Before/after slider: add pairs to the `JOBS` array in `index.html` (images in `assets/jobs/`).
 
-Not live yet: the domain still points to the old Hostinger site. Still to do before switching: the ~40 service pages and ~64 town pages at their existing URLs, CNAME, GitHub Pages.
+Build: `python3 build.py OUT [--preview] [--staging HOST]`, then copy `assets/` into OUT.
+
+Not live yet: the domain still points to the old Hostinger site. Client preview runs at https://ccjr.brightclimb.com (built with `--staging ccjr.brightclimb.com`: noindex on every page, CNAME = preview host).
+
+Go-live: rebuild with `python3 build.py .` (no `--staging`, so noindex goes and CNAME becomes centralctjunkremoval.com), point the client's DNS at GitHub Pages, then delete the `ccjr` CNAME record in brightclimb.com DNS at Hostinger.
